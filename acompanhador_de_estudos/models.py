@@ -33,5 +33,12 @@ class Tempo(models.Model):
     assunto = models.ForeignKey(Assuntos, on_delete=models.CASCADE)
 
     def __str__(self):
-        return str(self.segundos)
+
+        segundos = self.segundos % 60
+
+        minutos = self.segundos // 60
+
+        horas = minutos // 60
+        result  = f'{horas}:{minutos}:{segundos}'
+        return result
     
