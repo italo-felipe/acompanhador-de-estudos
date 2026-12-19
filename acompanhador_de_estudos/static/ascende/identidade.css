@@ -1,0 +1,57 @@
+@font-face {
+    font-family: Inter;
+    src: url("inter.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: Manrope;
+    src: url("manrope.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+    --fundo: #f5f7fb;
+    --papel: #ffffff;
+    --texto: #132140;
+    --corpo: #34415e;
+    --suave: #63718b;
+    --linha: #e1e7f1;
+    --borda: #b3bfd3;
+    --azul: #2856dc;
+    --foco: #416bf4;
+    --tinta: #edf3ff;
+    --sutil: #f6f8fc;
+    --verde: #047753;
+    --concluido: #e2f8ee;
+    --aviso: #a54a00;
+    --extra: #fff3d8;
+    --erro: #af223a;
+    --titulo: Manrope, system-ui, sans-serif;
+    --fonte: Inter, system-ui, sans-serif;
+    --sombra: 0 2px 5px #1b367006;
+    --raio: 18px;
+}
+
+:root[data-tema="escuro"] {
+    color-scheme: dark;
+    --fundo: #0c1425;
+    --papel: #141f35;
+    --texto: #f0f5ff;
+    --corpo: #d3dcf3;
+    --suave: #a5b2d0;
+    --linha: #2b3a57;
+    --borda: #7384a3;
+    --azul: #94baff;
+    --tinta: #203760;
+    --sutil: #1b2944;
+    --verde: #65deb5;
+    --concluido: #143f39;
+    --aviso: #ffd591;
+    --extra: #49301a;
+    --erro: #ff9b9b;
+}
