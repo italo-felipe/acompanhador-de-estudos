@@ -1,152 +1,125 @@
-<!DOCTYPE html>
-<html lang="en">
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ascende · {% if pessoal %}Meus assuntos{% else %}ICPC 2027{% endif %}</title>
+    <link rel="icon" href="{% static 'ascende/marca.svg' %}">
+    <link rel="stylesheet" href="{% static 'ascende/identidade.css' %}">
+    <link rel="stylesheet" href="{% static 'ascende/plano.css' %}">
+    <script defer src="{% static 'ascende/plano.js' %}"></script>
 </head>
 <body>
-     <form method="post" id = "form" action="">{% csrf_token %}
-    {% for assunto in assuntos %}
-
-        <h1>{{ assunto.titulo }}</h1>
-            <p class="cronometro">00:00:00</p>
-            <button class="btn-comeca">inicia</button>
-            <button class="btn-para" style="display: none;">para</button>
-        <div class="checklist">
-            <label>
-                <input type="checkbox" class="finalizado" disabled {% if assunto.finalizado %}checked{% endif %}>
-                Assunto finalizado
-            </label>
-            <p role="alert" hidden></p>
-        <h2>materiais</h2>
-            {% for material in materiais %}
-                {% for m in material %}
-                    {% if m.assunto.id == assunto.id %}
-                    <p><label>
-                        <input type="checkbox" data-url="{% url 'atualizar_checklist' 'material' m.pk %}"
-                               {% if m.concluido %}checked{% endif %}>
-                        {{ m.titulo }}
-                    </label></p>
-                    <p>{{ m.link }}</p>
-                    {% endif %}
-                {% endfor %}
-            {% endfor %}
-            <h2>Questoes</h2>
-            {% for questao in questoes %}
-                {% for q in questao %}
-                {% if q.assunto.id == assunto.id %}
-                <p><label>
-                    <input type="checkbox" data-url="{% url 'atualizar_checklist' 'questao' q.pk %}"
-                           {% if q.concluido %}checked{% endif %}>
-                    {{ q.titulo }}
-                </label></p>
-                <p>{{ q.link }}</p>
-                {% endif %}
-                {% endfor %}
-            {% endfor %}
+{% include "acompanhador_de_estudos/icones.html" %}
+<header>
+    <div class="limite topo">
+        <a class="marca" href="{% url 'index' %}">
+            <img src="{% static 'ascende/marca.svg' %}" width="37" height="36" alt="">Ascende
+        </a>
+        <nav aria-label="Navegação principal">
+            <a href="#plano"><svg><use href="#mapa"/></svg>Plano de estudos</a>
+            <a href="#biblioteca"><svg><use href="#livros"/></svg>Biblioteca</a>
+            <a href="#questoes"><svg><use href="#codigo"/></svg>Questões</a>
+        </nav>
+        <div class="opcoes">
+            <button id="tema" aria-label="Ativar tema escuro" title="Alternar tema"><svg><use href="#lua"/></svg></button>
+            <div class="seletor">
+                <svg><use href="#trofeu"/></svg>
+                <select aria-label="Escolher plano" id="grupo">
+                    <option value="{% url 'index' %}">ICPC 2027</option>
+                    <option value="{% url 'index' %}?grupo=pessoal" {% if pessoal %}selected{% endif %}>Meus assuntos</option>
+                </select>
+                <svg><use href="#baixo"/></svg>
+            </div>
         </div>
-            <h2>Tempo Total gasto</h2>
-            {% for tempo in tempos %}
-                {% for t in tempo %}
-                    {% if t.assunto.id == assunto.id %}
-                    <p>{{ t }}</p>
-                    {% endif %}
+    </div>
+</header>
+<main class="limite">
+    {% csrf_token %}
+    <section class="capa" aria-label="Resumo do plano">
+        <div class="resumo">
+            <div class="legenda"><svg><use href="#bandeira"/></svg>
+                {% if pessoal %}Plano pessoal{% else %}ICPC 2027 <b>•</b> Projeto Posniak{% endif %}
+            </div>
+            <h1>Plano de estudos</h1>
+            <div class="indicadores">
+                <span><svg><use href="#camadas"/></svg><span id="conclusoes"></span></span>
+                <span><svg><use href="#tempo"/></svg><span id="tempo-geral"></span></span>
+            </div>
+            <div class="progresso">
+                <progress aria-label="Progresso geral" max="100" value="0"></progress>
+                <strong id="percentual">0%</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="estudo" data-pagina="plano">
+        <aside id="trilha" class="painel" aria-label="Trilha de estudos">
+            <div class="cabecalho-trilha">
+                <h2>Assuntos <small>{{ assuntos|length }}</small></h2>
+                <label class="busca">
+                    <svg><use href="#busca"/></svg>
+                    <input type="search" id="buscar-assunto" placeholder="Buscar assunto..." aria-label="Buscar assunto">
+                </label>
+            </div>
+            <div class="trilha">
+                {% for fase, blocos in grupos.items %}
+                <details open>
+                    <summary>{{ fase }} <span></span><svg><use href="#baixo"/></svg></summary>
+                    {% for a in blocos %}
+                    <a href="#assunto-{{ a.pk }}" class="passo" data-numero="{{ a.numero }}">
+                        <span class="numero">{{ a.numero|stringformat:"02d" }}</span>
+                        <span>{{ a.titulo }}</span>
+                        <svg><use href="#direita"/></svg>
+                    </a>
+                    {% endfor %}
+                </details>
                 {% endfor %}
+                <p class="vazio" hidden>Nenhum assunto encontrado.</p>
+            </div>
+        </aside>
 
+        <section class="painel ficha" aria-label="Assunto selecionado">
+            <button class="movel" id="abrir-trilha" aria-controls="trilha" aria-expanded="false">
+                <svg><use href="#camadas"/></svg> Ver assuntos <svg><use href="#baixo"/></svg>
+            </button>
+            {% for a in assuntos %}
+                {% include "acompanhador_de_estudos/assunto.html" %}
+            {% empty %}
+                <p class="vazio">Nenhum assunto cadastrado neste plano.</p>
             {% endfor %}
-    {% endfor %}
+            <div class="navegacao" {% if not assuntos %}hidden{% endif %}>
+                <button id="anterior"><svg><use href="#direita"/></svg>Anterior</button>
+                <button id="proximo">Próximo assunto<svg><use href="#direita"/></svg></button>
+            </div>
+        </section>
+    </div>
 
-     </form>
-
-    <script>
-        document.querySelectorAll(".checklist").forEach(checklist => {
-            const itens = checklist.querySelectorAll("input[data-url]");
-            const finalizado = checklist.querySelector(".finalizado");
-            const erro = checklist.querySelector('[role="alert"]');
-
-            checklist.addEventListener("change", async event => {
-                const item = event.target;
-                if (!item.matches("input[data-url]")) return;
-
-                erro.hidden = true;
-                itens.forEach(campo => campo.disabled = true);
-                try {
-                    const resposta = await fetch(item.dataset.url, {
-                        method: "POST",
-                        headers: {"X-CSRFToken": item.form.elements.csrfmiddlewaretoken.value},
-                        body: new URLSearchParams({concluido: item.checked})
-                    });
-                    if (!resposta.ok) throw new Error();
-
-                    const dados = await resposta.json();
-                    finalizado.checked = dados.finalizado;
-                } catch {
-                    item.checked = !item.checked;
-                    erro.textContent = "Não foi possível salvar a marcação. Tente novamente.";
-                    erro.hidden = false;
-                } finally {
-                    itens.forEach(campo => campo.disabled = false);
-                }
-            });
-        });
-    </script>
-
-     <script>
-       
-
-        function cronometro(segundos, minutos, horas, cronometroQuery){
-            
-            cronometroQuery.textContent = horas+":"+minutos+":"+segundos;
-        }
-
-        const inicia = document.querySelectorAll(".btn-comeca");
-        const para = document.querySelectorAll(".btn-para");
-        const cronometros = document.querySelectorAll(".cronometro");
-        const form = document.getElementById("form");
-        for(let i = 0; i<inicia.length; i++){
-        inicia[i].addEventListener("click", async (event) => {
-            event.preventDefault();
-            let contSeg = 0;
-            inicia[i].style.display = "none"
-
-            para[i].style.display = "inline-block"
-            const intervalo = setInterval(() => {
-                contSeg++;
-                let segundos = contSeg % 60;
-                let minutos = Math.floor(contSeg/60);
-                let horas = Math.floor(minutos/60);
-
-                cronometro(segundos, minutos, horas,cronometros[i]);
-
-                
-
-            }, 1000);
-            para[i].addEventListener("click",async (event) =>{
-                    event.preventDefault();
-                    clearInterval(intervalo);
-                    inicia[i].style.display = "inline-block";
-
-                    para[i].style.display = "none";
-
-                    const dados = new FormData(form);
-                    
-                    dados.set("segundos", contSeg);
-                    dados.set("id", i+1);
-
-
-                    const resposta = await fetch(form.action,{
-                        method: "POST",
-                        body: dados,
-                    })
-                    if(!resposta.ok){
-                        throw new Error();
-                    }
-
-                }, {once: true});
-        })
-        }
-        
-    </script>
+    <section class="painel catalogo" data-pagina="biblioteca" hidden>
+        <h2>Biblioteca</h2>
+        <label class="busca"><svg><use href="#busca"/></svg>
+            <input type="search" aria-label="Buscar material" placeholder="Buscar material ou referência...">
+        </label>
+        {% if referencias %}
+        <details open><summary>Referências do plano <svg><use href="#baixo"/></svg></summary>
+            <ul>
+                {% for ref in referencias %}
+                <li class="item"><a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer">
+                    {{ ref.titulo }} <svg><use href="#externo"/></svg>
+                </a></li>
+                {% endfor %}
+            </ul>
+        </details>
+        {% endif %}
+    </section>
+    <section class="painel catalogo" data-pagina="questoes" hidden>
+        <h2>Questões</h2>
+        <label class="busca"><svg><use href="#busca"/></svg>
+            <input type="search" aria-label="Buscar questão" placeholder="Buscar questão, assunto ou código...">
+        </label>
+    </section>
+    <div role="alert" hidden></div>
+</main>
 </body>
 </html>

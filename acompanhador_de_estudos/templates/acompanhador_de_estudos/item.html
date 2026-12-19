@@ -1,0 +1,15 @@
+<li class="item" {% if item.opcional %}data-opcional{% endif %}>
+    <input type="checkbox" {% if tipo == "conteudo" %}id="conteudo-{{ item.pk }}"{% endif %} aria-label="{{ item.titulo }}"
+           data-url="{% url 'atualizar_checklist' tipo item.pk %}" {% if item.concluido %}checked{% endif %}>
+    {% if item.url %}
+        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+            <span>{{ item.titulo }}</span>
+            {% if item.opcional %}<small class="extra">Opcional</small>{% endif %}
+            <svg aria-hidden="true"><use href="#externo"/></svg>
+        </a>
+    {% elif tipo == "conteudo" %}
+        <label for="conteudo-{{ item.pk }}">{{ item.titulo }}</label>
+    {% else %}
+        <span>{{ item.titulo }}{% if item.link %} · {{ item.link }}{% endif %}</span>
+    {% endif %}
+</li>

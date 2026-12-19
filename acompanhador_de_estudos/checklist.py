@@ -2,12 +2,12 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_POST
 
-from .models import Materiais, Questoes
+from .models import Conteudo, Materiais, Questoes
 
 
 @require_POST
 def atualizar_checklist(request, tipo, pk):
-    modelo = {"material": Materiais, "questao": Questoes}.get(tipo)
+    modelo = {"material": Materiais, "questao": Questoes, "conteudo": Conteudo}.get(tipo)
     if modelo is None:
         raise Http404
 

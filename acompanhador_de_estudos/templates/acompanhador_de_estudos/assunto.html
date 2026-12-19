@@ -1,0 +1,53 @@
+<article data-assunto="{{ a.pk }}" data-tempo="{{ a.tempo }}" {% if not forloop.first %}hidden{% endif %}>
+    <div class="contexto">
+        <strong>{{ a.unidade }} {{ a.numero|stringformat:"02d" }}</strong>
+        {% if a.periodo %}<span><svg><use href="#calendario"/></svg>{{ a.periodo }}</span>{% endif %}
+        {% if a.horas %}<span><svg><use href="#tempo"/></svg>{{ a.horas }}h {% if a.unidade == 'Etapa' %}estimadas{% else %}previstas{% endif %}</span>{% endif %}
+        <span class="feito" hidden><svg><use href="#check"/></svg>Finalizado</span>
+    </div>
+    <h2>{{ a.titulo }}</h2>
+    {% if a.meta %}<p class="meta"><svg><use href="#meta"/></svg>{{ a.meta }}</p>{% endif %}
+
+    <div class="relogio">
+        <svg><use href="#timer"/></svg>
+        <time aria-label="Cronômetro">00:00:00</time>
+        <button type="button"><svg><use href="#play"/></svg><span>Iniciar</span></button>
+        <span class="acumulado">Tempo total <b></b></span>
+    </div>
+    <div class="abas" aria-label="Atividades do assunto">
+        {% if a.topicos %}
+        <button data-aba="conteudos"><svg><use href="#lista"/></svg>Conteúdos <small>{{ a.topicos|length }}</small></button>
+        {% endif %}
+        <button data-aba="materiais"><svg><use href="#livro"/></svg>Materiais <small>{{ a.materiais|length }}</small></button>
+        {% if a.pratica %}
+        <button data-aba="pratica"><svg><use href="#codigo"/></svg>Prática <small>{{ a.pratica|length }}</small></button>
+        {% endif %}
+        {% if a.questoes or not a.pratica %}
+        <button data-aba="questoes"><svg><use href="#codigo"/></svg>Questões <small>{{ a.questoes|length }}</small></button>
+        {% endif %}
+    </div>
+    {% if a.topicos %}
+    <ul data-lista="conteudos">
+        {% for item in a.topicos %}
+            {% include "acompanhador_de_estudos/item.html" with tipo="conteudo" %}
+        {% endfor %}
+    </ul>
+    {% endif %}
+    <ul data-lista="materiais" {% if a.topicos %}hidden{% endif %}>
+        {% for item in a.materiais %}
+            {% include "acompanhador_de_estudos/item.html" with tipo="material" %}
+        {% empty %}<li class="vazio">Nenhum material cadastrado.</li>{% endfor %}
+    </ul>
+    {% if a.pratica %}
+    <ul data-lista="pratica" hidden>
+        {% for item in a.pratica %}
+            {% include "acompanhador_de_estudos/item.html" with tipo="conteudo" %}
+        {% endfor %}
+    </ul>
+    {% endif %}
+    <ul data-lista="questoes" hidden>
+        {% for item in a.questoes %}
+            {% include "acompanhador_de_estudos/item.html" with tipo="questao" %}
+        {% empty %}<li class="vazio">Nenhuma questão cadastrada.</li>{% endfor %}
+    </ul>
+</article>

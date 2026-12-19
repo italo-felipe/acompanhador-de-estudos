@@ -11,7 +11,8 @@ class Assuntos(models.Model):
     meta = models.TextField(blank=True)
 
     def get_absolute_url(self):
-        return f"{reverse('index')}#assunto-{self.pk}"
+        grupo = "?grupo=pessoal" if self.ordem_plano is None else ""
+        return f"{reverse('index')}{grupo}#assunto-{self.pk}"
 
     @property
     def finalizado(self):
