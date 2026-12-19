@@ -8,10 +8,11 @@
 <body>
      <form method="post" id = "form" action="">{% csrf_token %}
     {% for assunto in assuntos %}
-    <p class="cronometro">00:00:00</p>
-    <button class="btn-comeca">inicia</button>
-    <button class="btn-para" style="display: none;">para</button>
+
         <h1>{{ assunto.titulo }}</h1>
+            <p class="cronometro">00:00:00</p>
+            <button class="btn-comeca">inicia</button>
+            <button class="btn-para" style="display: none;">para</button>
         <h2>materiais</h2>
             {% for material in materiais %}
                 {% for m in material %}
@@ -30,7 +31,15 @@
                 {% endif %}
                 {% endfor %}
             {% endfor %}
+            <h2>Tempo Total gasto</h2>
+            {% for tempo in tempos %}
+                {% for t in tempo %}
+                    {% if t.assunto.id == assunto.id %}
+                    <p>{{ t.segundos }}</p>
+                    {% endif %}
+                {% endfor %}
 
+            {% endfor %}
     {% endfor %}
 
      </form>

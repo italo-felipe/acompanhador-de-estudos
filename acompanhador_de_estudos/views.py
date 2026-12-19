@@ -6,16 +6,21 @@ def index(request: HttpRequest):
     assuntos = Assuntos.objects.all()
     materiais = []
     questoes = []
+    tempos = []
     for elemento in assuntos:
         material =  Materiais.objects.filter(assunto = elemento)
         materiais.append(material)
         questao = Questoes.objects.filter(assunto = elemento)
 
         questoes.append(questao)
+
+        time = Tempo.objects.filter(assunto = elemento)
+        tempos.append(time)
     context = {
         'assuntos':assuntos,
         'materiais':materiais,
-        'questoes': questoes
+        'questoes': questoes,
+        'tempos': tempos
     }
     if request.method == "POST":
         segundos = int(request.POST.get("segundos"))
@@ -30,4 +35,5 @@ def index(request: HttpRequest):
         tempo.save()
 
     return render(request, 'acompanhador_de_estudos/index.html', context)
+
 
