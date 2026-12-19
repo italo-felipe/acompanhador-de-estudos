@@ -6,8 +6,11 @@
     <title>Document</title>
 </head>
 <body>
+     <form method="post" id = "form" action="">{% csrf_token %}
     {% for assunto in assuntos %}
-
+    <p class="cronometro">00:00:00</p>
+    <button class="btn-comeca">inicia</button>
+    <button class="btn-para" style="display: none;">para</button>
         <h1>{{ assunto.titulo }}</h1>
         <h2>materiais</h2>
             {% for material in materiais %}
@@ -30,6 +33,63 @@
 
     {% endfor %}
 
+     </form>
 
+     <script>
+       
+
+        function cronometro(segundos, minutos, horas, cronometroQuery){
+            
+            cronometroQuery.textContent = horas+":"+minutos+":"+segundos;
+        }
+
+        const inicia = document.querySelectorAll(".btn-comeca");
+        const para = document.querySelectorAll(".btn-para");
+        const cronometros = document.querySelectorAll(".cronometro");
+        const form = document.getElementById("form");
+        for(let i = 0; i<inicia.length; i++){
+        inicia[i].addEventListener("click", async (event) => {
+            event.preventDefault();
+            let contSeg = 0;
+            inicia[i].style.display = "none"
+
+            para[i].style.display = "inline-block"
+            const intervalo = setInterval(() => {
+                contSeg++;
+                let segundos = contSeg % 60;
+                let minutos = Math.floor(contSeg/60);
+                let horas = Math.floor(minutos/60);
+
+                cronometro(segundos, minutos, horas,cronometros[i]);
+
+                
+
+            }, 1000);
+            para[i].addEventListener("click",async (event) =>{
+                    event.preventDefault();
+                    clearInterval(intervalo);
+                    inicia[i].style.display = "inline-block";
+
+                    para[i].style.display = "none";
+
+                    const dados = new FormData(form);
+                    
+                    dados.set("segundos", contSeg);
+                    dados.set("id", i+1);
+
+
+                    const resposta = await fetch(form.action,{
+                        method: "POST",
+                        body: dados,
+                    })
+                    if(!resposta.ok){
+                        throw new Error();
+                    }
+
+                }, {once: true});
+        })
+        }
+        
+    </script>
 </body>
 </html>

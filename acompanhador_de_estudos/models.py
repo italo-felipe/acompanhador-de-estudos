@@ -29,7 +29,7 @@ class Questoes(models.Model):
 
 class Tempo(models.Model):
 
-    segundos = models.IntegerField()
+    segundos = models.IntegerField(default=0)
     assunto = models.ForeignKey(Assuntos, on_delete=models.CASCADE)
 
     def __str__(self):
