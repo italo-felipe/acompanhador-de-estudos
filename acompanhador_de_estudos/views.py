@@ -1,16 +1,22 @@
 from django.shortcuts import render
-from django.views.generic import ListView
 from .models import *
 
 
-class IndexListView(ListView):
-    model = Assuntos
-    template_name = 'index.html'
-    context_object_name = 'assunto'
+def index(request):
+    assuntos = Assuntos.objects.all()
+    materiais = []
+    questoes = []
+    for elemento in assuntos:
+        material =  Materiais.objects.filter(assunto = elemento)
+        materiais.append(material)
+        questao = Questoes.objects.filter(assunto = elemento)
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['questoes'] = Questoes.objects.filter(assunto = self.object)
-        context['materiais'] = Materiais.objects.filter(assunto = self.object)
+        questoes.append(questao)
+    context = {
+        'assuntos':assuntos,
+        'materiais':materiais,
+        'questoes': questoes
+    }
 
-        return context
+    return render(request, 'acompanhador_de_estudos/index.html', context)
+

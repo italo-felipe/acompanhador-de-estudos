@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% for assunto in assuntos %}
+
+        <h1>{{ assunto.titulo }}</h1>
+        <h2>materiais</h2>
+            {% for material in materiais %}
+                {% for m in material %}
+                    {% if m.assunto.id == assunto.id %}
+                    <p>{{ m.titulo }}</p>
+                    <p>{{ m.link }}</p>
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+            <h2>Questoes</h2>
+            {% for questao in questoes %}
+                {% for q in questao %}
+                {% if q.assunto.id == assunto.id %}
+                <p>{{ q.titulo }}</p>
+                <p>{{ q.link }}</p>
+                {% endif %}
+                {% endfor %}
+            {% endfor %}
+
+    {% endfor %}
+
+
+</body>
+</html>
