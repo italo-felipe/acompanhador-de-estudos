@@ -13,11 +13,21 @@
             <p class="cronometro">00:00:00</p>
             <button class="btn-comeca">inicia</button>
             <button class="btn-para" style="display: none;">para</button>
+        <div class="checklist">
+            <label>
+                <input type="checkbox" class="finalizado" disabled {% if assunto.finalizado %}checked{% endif %}>
+                Assunto finalizado
+            </label>
+            <p role="alert" hidden></p>
         <h2>materiais</h2>
             {% for material in materiais %}
                 {% for m in material %}
                     {% if m.assunto.id == assunto.id %}
-                    <p>{{ m.titulo }}</p>
+                    <p><label>
+                        <input type="checkbox" data-url="{% url 'atualizar_checklist' 'material' m.pk %}"
+                               {% if m.concluido %}checked{% endif %}>
+                        {{ m.titulo }}
+                    </label></p>
                     <p>{{ m.link }}</p>
                     {% endif %}
                 {% endfor %}
@@ -26,11 +36,16 @@
             {% for questao in questoes %}
                 {% for q in questao %}
                 {% if q.assunto.id == assunto.id %}
-                <p>{{ q.titulo }}</p>
+                <p><label>
+                    <input type="checkbox" data-url="{% url 'atualizar_checklist' 'questao' q.pk %}"
+                           {% if q.concluido %}checked{% endif %}>
+                    {{ q.titulo }}
+                </label></p>
                 <p>{{ q.link }}</p>
                 {% endif %}
                 {% endfor %}
             {% endfor %}
+        </div>
             <h2>Tempo Total gasto</h2>
             {% for tempo in tempos %}
                 {% for t in tempo %}
@@ -43,6 +58,39 @@
     {% endfor %}
 
      </form>
+
+    <script>
+        document.querySelectorAll(".checklist").forEach(checklist => {
+            const itens = checklist.querySelectorAll("input[data-url]");
+            const finalizado = checklist.querySelector(".finalizado");
+            const erro = checklist.querySelector('[role="alert"]');
+
+            checklist.addEventListener("change", async event => {
+                const item = event.target;
+                if (!item.matches("input[data-url]")) return;
+
+                erro.hidden = true;
+                itens.forEach(campo => campo.disabled = true);
+                try {
+                    const resposta = await fetch(item.dataset.url, {
+                        method: "POST",
+                        headers: {"X-CSRFToken": item.form.elements.csrfmiddlewaretoken.value},
+                        body: new URLSearchParams({concluido: item.checked})
+                    });
+                    if (!resposta.ok) throw new Error();
+
+                    const dados = await resposta.json();
+                    finalizado.checked = dados.finalizado;
+                } catch {
+                    item.checked = !item.checked;
+                    erro.textContent = "Não foi possível salvar a marcação. Tente novamente.";
+                    erro.hidden = false;
+                } finally {
+                    itens.forEach(campo => campo.disabled = false);
+                }
+            });
+        });
+    </script>
 
      <script>
        
