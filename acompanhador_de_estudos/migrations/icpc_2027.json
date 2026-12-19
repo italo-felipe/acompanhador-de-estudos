@@ -1,0 +1,1114 @@
+{
+  "assuntos": [
+    {
+      "titulo": "Fundamentos, complexidade e STL",
+      "periodo": "21–24 dez 2026",
+      "horas": 16,
+      "meta": "Estimar a complexidade antes de codificar; resolver ao menos 5 questões.",
+      "conteudos": [
+        "Condicionais, laços e funções (diagnóstico)",
+        "Vetores e matrizes",
+        "Complexidade temporal e espacial",
+        "STL: vector, pair, map, set, multiset",
+        "Ordenação e comparadores"
+      ],
+      "materiais": [
+        [
+          "Handbook: caps. 1–4",
+          "https://cses.fi/book/book.pdf"
+        ],
+        [
+          "USACO: Bronze",
+          "https://usaco.guide/bronze/"
+        ],
+        [
+          "USACO: Silver",
+          "https://usaco.guide/silver/"
+        ]
+      ],
+      "questoes": [
+        [
+          "Missing Number · CSES 1083",
+          "https://cses.fi/problemset/task/1083/"
+        ],
+        [
+          "Increasing Array · CSES 1094",
+          "https://cses.fi/problemset/task/1094/"
+        ],
+        [
+          "Distinct Numbers · CSES 1621",
+          "https://cses.fi/problemset/task/1621/"
+        ],
+        [
+          "Apartments · CSES 1084",
+          "https://cses.fi/problemset/task/1084/"
+        ],
+        [
+          "Concert Tickets · CSES 1091",
+          "https://cses.fi/problemset/task/1091/"
+        ],
+        [
+          "Restaurant Customers · CSES 1619",
+          "https://cses.fi/problemset/task/1619/"
+        ],
+        [
+          "Stick Lengths (extra) · CSES 1074",
+          "https://cses.fi/problemset/task/1074/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Busca binária, hash e matemática",
+      "periodo": "28–30 dez 2026",
+      "horas": 12,
+      "meta": "Explicar monotonicidade e implementar busca binária e Euclides sem consulta.",
+      "conteudos": [
+        "Busca binária convencional",
+        "Busca binária sobre a resposta",
+        "Hash tables e unordered_map",
+        "MDC, MMC e Euclides",
+        "Crivo, fatoração e exponenciação binária"
+      ],
+      "materiais": [
+        [
+          "Handbook: caps. 3 e 21",
+          "https://cses.fi/book/book.pdf"
+        ],
+        [
+          "CP-Algorithms: Binary Search",
+          "https://cp-algorithms.com/num_methods/binary_search.html"
+        ],
+        [
+          "CP-Algorithms: Euclides",
+          "https://cp-algorithms.com/algebra/euclid-algorithm.html"
+        ],
+        [
+          "CP-Algorithms: Crivo de Eratóstenes",
+          "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html"
+        ],
+        [
+          "CP-Algorithms: Exponenciação binária",
+          "https://cp-algorithms.com/algebra/binary-exp.html"
+        ],
+        [
+          "CP-Algorithms: Fatoração",
+          "https://cp-algorithms.com/algebra/factorization.html"
+        ]
+      ],
+      "questoes": [
+        [
+          "Factory Machines · CSES 1620",
+          "https://cses.fi/problemset/task/1620/"
+        ],
+        [
+          "Array Division · CSES 1085",
+          "https://cses.fi/problemset/task/1085/"
+        ],
+        [
+          "Counting Divisors · CSES 1713",
+          "https://cses.fi/problemset/task/1713/"
+        ],
+        [
+          "Exponentiation · CSES 1095",
+          "https://cses.fi/problemset/task/1095/"
+        ],
+        [
+          "Interesting Drink · CF 706B",
+          "https://codeforces.com/problemset/problem/706/B"
+        ],
+        [
+          "Trailing Zeros (extra) · CSES 1618",
+          "https://cses.fi/problemset/task/1618/"
+        ],
+        [
+          "Bit Strings (extra) · CSES 1617",
+          "https://cses.fi/problemset/task/1617/"
+        ],
+        [
+          "Worms (extra) · CF 474B",
+          "https://codeforces.com/problemset/problem/474/B"
+        ]
+      ]
+    },
+    {
+      "titulo": "Técnicas com vetores e matrizes",
+      "periodo": "04–08 jan 2027",
+      "horas": 20,
+      "meta": "Escolher entre prefixos e janela deslizante; justificar complexidade O(n).",
+      "conteudos": [
+        "Prefix Sums 1D",
+        "Prefix Sums 2D",
+        "Two Pointers",
+        "Sliding Window",
+        "Difference Arrays"
+      ],
+      "materiais": [
+        [
+          "Handbook: caps. 8 e 9",
+          "https://cses.fi/book/book.pdf"
+        ],
+        [
+          "USACO: Prefix Sums",
+          "https://usaco.guide/silver/prefix-sums"
+        ],
+        [
+          "USACO: Two Pointers",
+          "https://usaco.guide/silver/two-pointers"
+        ]
+      ],
+      "questoes": [
+        [
+          "Static Range Sum Queries · CSES 1646",
+          "https://cses.fi/problemset/task/1646/"
+        ],
+        [
+          "Forest Queries · CSES 1652",
+          "https://cses.fi/problemset/task/1652/"
+        ],
+        [
+          "Sum of Two Values · CSES 1640",
+          "https://cses.fi/problemset/task/1640/"
+        ],
+        [
+          "Playlist · CSES 1141",
+          "https://cses.fi/problemset/task/1141/"
+        ],
+        [
+          "Subarray Sums I · CSES 1660",
+          "https://cses.fi/problemset/task/1660/"
+        ],
+        [
+          "Subarray Sums II · CSES 1661",
+          "https://cses.fi/problemset/task/1661/"
+        ],
+        [
+          "Books · CF 279B",
+          "https://codeforces.com/problemset/problem/279/B"
+        ],
+        [
+          "Fence · CF 363B",
+          "https://codeforces.com/problemset/problem/363/B"
+        ],
+        [
+          "Maximum Subarray Sum (extra) · CSES 1643",
+          "https://cses.fi/problemset/task/1643/"
+        ],
+        [
+          "Sum of Three Values (extra) · CSES 1641",
+          "https://cses.fi/problemset/task/1641/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Greedy, pilha, fila e heap",
+      "periodo": "11–15 jan 2027",
+      "horas": 20,
+      "meta": "Justificar uma escolha greedy e criar contraexemplos para estratégias incorretas.",
+      "conteudos": [
+        "Estratégias Greedy",
+        "Argumento de troca",
+        "Stack e Queue",
+        "Heap e Priority Queue",
+        "Monotonic Stack",
+        "Interval Scheduling"
+      ],
+      "materiais": [
+        [
+          "Handbook: caps. 4, 6 e 8",
+          "https://cses.fi/book/book.pdf"
+        ],
+        [
+          "USACO: Silver: Sorting & Searching",
+          "https://usaco.guide/silver/"
+        ]
+      ],
+      "questoes": [
+        [
+          "Ferris Wheel · CSES 1090",
+          "https://cses.fi/problemset/task/1090/"
+        ],
+        [
+          "Movie Festival · CSES 1629",
+          "https://cses.fi/problemset/task/1629/"
+        ],
+        [
+          "Missing Coin Sum · CSES 2183",
+          "https://cses.fi/problemset/task/2183/"
+        ],
+        [
+          "Tasks and Deadlines · CSES 1630",
+          "https://cses.fi/problemset/task/1630/"
+        ],
+        [
+          "Nearest Smaller Values · CSES 1645",
+          "https://cses.fi/problemset/task/1645/"
+        ],
+        [
+          "Room Allocation · CSES 1164",
+          "https://cses.fi/problemset/task/1164/"
+        ],
+        [
+          "Towers · CSES 1073",
+          "https://cses.fi/problemset/task/1073/"
+        ],
+        [
+          "Reading Books (extra) · CSES 1631",
+          "https://cses.fi/problemset/task/1631/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Backtracking e Bitmask",
+      "periodo": "18–22 jan 2027",
+      "horas": 20,
+      "meta": "Enumerar subconjuntos e permutações, aplicar poda e estimar custo exponencial.",
+      "conteudos": [
+        "Recursão e árvore de chamadas",
+        "Geração de subconjuntos",
+        "Geração de permutações",
+        "Backtracking e poda",
+        "Operações bit a bit",
+        "Representação de conjuntos com bitmask"
+      ],
+      "materiais": [
+        [
+          "Handbook: caps. 5 e 10",
+          "https://cses.fi/book/book.pdf"
+        ],
+        [
+          "CP-Algorithms: Bit Manipulation",
+          "https://cp-algorithms.com/algebra/bit-manipulation.html"
+        ],
+        [
+          "USACO: Bronze: Complete Search",
+          "https://usaco.guide/bronze/"
+        ]
+      ],
+      "questoes": [
+        [
+          "Creating Strings · CSES 1622",
+          "https://cses.fi/problemset/task/1622/"
+        ],
+        [
+          "Apple Division · CSES 1623",
+          "https://cses.fi/problemset/task/1623/"
+        ],
+        [
+          "Chessboard and Queens · CSES 1624",
+          "https://cses.fi/problemset/task/1624/"
+        ],
+        [
+          "Tower of Hanoi · CSES 2165",
+          "https://cses.fi/problemset/task/2165/"
+        ],
+        [
+          "Gray Code · CSES 2205",
+          "https://cses.fi/problemset/task/2205/"
+        ],
+        [
+          "Grid Path Description · CSES 1625",
+          "https://cses.fi/problemset/task/1625/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Grafos, BFS e DFS",
+      "periodo": "25–29 jan 2027",
+      "horas": 20,
+      "meta": "Implementar BFS/DFS em O(V+E), reconstruir caminhos e reconhecer componentes.",
+      "conteudos": [
+        "Lista e matriz de adjacência",
+        "Grafos dirigidos e não dirigidos",
+        "BFS",
+        "DFS",
+        "Componentes conexas",
+        "Detecção de ciclos",
+        "Grafos bipartidos"
+      ],
+      "materiais": [
+        [
+          "Handbook: caps. 11 e 12",
+          "https://cses.fi/book/book.pdf"
+        ],
+        [
+          "CP-Algorithms: BFS",
+          "https://cp-algorithms.com/graph/breadth-first-search.html"
+        ],
+        [
+          "CP-Algorithms: DFS",
+          "https://cp-algorithms.com/graph/depth-first-search.html"
+        ],
+        [
+          "USACO: Silver: Graphs",
+          "https://usaco.guide/silver/"
+        ]
+      ],
+      "questoes": [
+        [
+          "Counting Rooms · CSES 1192",
+          "https://cses.fi/problemset/task/1192/"
+        ],
+        [
+          "Labyrinth · CSES 1193",
+          "https://cses.fi/problemset/task/1193/"
+        ],
+        [
+          "Building Roads · CSES 1666",
+          "https://cses.fi/problemset/task/1666/"
+        ],
+        [
+          "Message Route · CSES 1667",
+          "https://cses.fi/problemset/task/1667/"
+        ],
+        [
+          "Building Teams · CSES 1668",
+          "https://cses.fi/problemset/task/1668/"
+        ],
+        [
+          "Round Trip · CSES 1669",
+          "https://cses.fi/problemset/task/1669/"
+        ],
+        [
+          "Monsters · CSES 1194",
+          "https://cses.fi/problemset/task/1194/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Programação dinâmica",
+      "periodo": "01–05 fev 2027",
+      "horas": 20,
+      "meta": "Definir estado, transição, caso base e ordem de cálculo antes de implementar.",
+      "conteudos": [
+        "Memoization e tabulation",
+        "Estados e transições",
+        "Coin Change",
+        "Knapsack",
+        "DP em matrizes",
+        "Longest Increasing Subsequence (LIS)"
+      ],
+      "materiais": [
+        [
+          "Handbook: cap. 7",
+          "https://cses.fi/book/book.pdf"
+        ],
+        [
+          "CP-Algorithms: Introdução a DP",
+          "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+        ],
+        [
+          "CP-Algorithms: Knapsack",
+          "https://cp-algorithms.com/dynamic_programming/knapsack.html"
+        ],
+        [
+          "CP-Algorithms: LIS",
+          "https://cp-algorithms.com/sequences/longest_increasing_subsequence.html"
+        ],
+        [
+          "USACO: Gold: Dynamic Programming",
+          "https://usaco.guide/gold/"
+        ]
+      ],
+      "questoes": [
+        [
+          "Dice Combinations · CSES 1633",
+          "https://cses.fi/problemset/task/1633/"
+        ],
+        [
+          "Minimizing Coins · CSES 1634",
+          "https://cses.fi/problemset/task/1634/"
+        ],
+        [
+          "Coin Combinations I · CSES 1635",
+          "https://cses.fi/problemset/task/1635/"
+        ],
+        [
+          "Coin Combinations II · CSES 1636",
+          "https://cses.fi/problemset/task/1636/"
+        ],
+        [
+          "Book Shop · CSES 1158",
+          "https://cses.fi/problemset/task/1158/"
+        ],
+        [
+          "Money Sums · CSES 1745",
+          "https://cses.fi/problemset/task/1745/"
+        ],
+        [
+          "Increasing Subsequence · CSES 1145",
+          "https://cses.fi/problemset/task/1145/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Union Find, BST e caminhos mínimos",
+      "periodo": "08–12 fev 2027",
+      "horas": 20,
+      "meta": "Implementar DSU e Dijkstra; escrever uma BST simples como exercício de implementação.",
+      "conteudos": [
+        "Set e Multiset: aplicações",
+        "Listas encadeadas e vetores dinâmicos",
+        "BST: inserção, busca e remoção",
+        "Union Find / DSU",
+        "Path Compression e Union by Size",
+        "Introdução a Dijkstra"
+      ],
+      "materiais": [
+        [
+          "Handbook: caps. 4, 13 e 15",
+          "https://cses.fi/book/book.pdf"
+        ],
+        [
+          "CP-Algorithms: DSU",
+          "https://cp-algorithms.com/data_structures/disjoint_set_union.html"
+        ],
+        [
+          "CP-Algorithms: Dijkstra",
+          "https://cp-algorithms.com/graph/dijkstra.html"
+        ],
+        [
+          "USACO: Gold: grafos e DSU",
+          "https://usaco.guide/gold/"
+        ]
+      ],
+      "questoes": [
+        [
+          "Road Construction · CSES 1676",
+          "https://cses.fi/problemset/task/1676/"
+        ],
+        [
+          "Shortest Routes I · CSES 1671",
+          "https://cses.fi/problemset/task/1671/"
+        ],
+        [
+          "Collecting Numbers · CSES 2216",
+          "https://cses.fi/problemset/task/2216/"
+        ],
+        [
+          "Traffic Lights · CSES 1163",
+          "https://cses.fi/problemset/task/1163/"
+        ],
+        [
+          "Concert Tickets (revisão) · CSES 1091",
+          "https://cses.fi/problemset/task/1091/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Fenwick Tree e Segment Tree",
+      "periodo": "15–19 fev 2027",
+      "horas": 20,
+      "meta": "Implementar ambas as estruturas e explicar consultas/atualizações O(log n).",
+      "conteudos": [
+        "Consultas e atualizações em intervalos",
+        "Fenwick Tree",
+        "Segment Tree",
+        "Atualização pontual",
+        "Consultas de soma, mínimo e máximo",
+        "Análise de complexidade"
+      ],
+      "materiais": [
+        [
+          "Handbook: cap. 9",
+          "https://cses.fi/book/book.pdf"
+        ],
+        [
+          "CP-Algorithms: Fenwick Tree",
+          "https://cp-algorithms.com/data_structures/fenwick.html"
+        ],
+        [
+          "CP-Algorithms: Segment Tree",
+          "https://cp-algorithms.com/data_structures/segment_tree.html"
+        ]
+      ],
+      "questoes": [
+        [
+          "Static Range Minimum Queries · CSES 1647",
+          "https://cses.fi/problemset/task/1647/"
+        ],
+        [
+          "Dynamic Range Sum Queries · CSES 1648",
+          "https://cses.fi/problemset/task/1648/"
+        ],
+        [
+          "Dynamic Range Minimum Queries · CSES 1649",
+          "https://cses.fi/problemset/task/1649/"
+        ],
+        [
+          "Range Update Queries · CSES 1651",
+          "https://cses.fi/problemset/task/1651/"
+        ],
+        [
+          "Hotel Queries · CSES 1143",
+          "https://cses.fi/problemset/task/1143/"
+        ],
+        [
+          "List Removals · CSES 1749",
+          "https://cses.fi/problemset/task/1749/"
+        ],
+        [
+          "Range Xor Queries (extra) · CSES 1650",
+          "https://cses.fi/problemset/task/1650/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Avaliação pré-Posniak",
+      "periodo": "22–23 fev 2027",
+      "horas": 8,
+      "meta": "Escolher uma prova inédita no Gym, registrar ACs, tempo, erros e tópicos a retomar.",
+      "conteudos": [
+        "22/02: simulado inédito de 4 horas",
+        "23/02: upsolving e correção",
+        "Revisar as principais lacunas",
+        "Organizar notebook de algoritmos",
+        "Registrar desempenho para março"
+      ],
+      "materiais": [
+        [
+          "Codeforces Gym",
+          "https://codeforces.com/gyms"
+        ],
+        [
+          "ICPC University: currículo",
+          "https://u.icpc.global/curriculum/"
+        ],
+        [
+          "ICPC University: problemas",
+          "https://u.icpc.global/problems/"
+        ]
+      ],
+      "questoes": [
+        [
+          "Prova escolhida e registrada",
+          ""
+        ],
+        [
+          "Simulado realizado",
+          ""
+        ],
+        [
+          "Upsolving concluído",
+          ""
+        ]
+      ]
+    },
+    {
+      "titulo": "Estruturas de dados intermediárias",
+      "periodo": "01–31 mar 2027",
+      "horas": 44,
+      "meta": "Aplicar estruturas de intervalo sem consultar templates; revisar grafos antes de abril.",
+      "conteudos": [
+        "Segment Tree e Fenwick: consolidação",
+        "Lazy Propagation",
+        "Sparse Table",
+        "Compressão de coordenadas",
+        "BST, DSU e revisão de BFS/DFS",
+        "Árvores e percursos"
+      ],
+      "materiais": [
+        [
+          "CP-Algorithms: Segment Tree",
+          "https://cp-algorithms.com/data_structures/segment_tree.html"
+        ],
+        [
+          "CP-Algorithms: Fenwick Tree",
+          "https://cp-algorithms.com/data_structures/fenwick.html"
+        ],
+        [
+          "CP-Algorithms: Sparse Table",
+          "https://cp-algorithms.com/data_structures/sparse-table.html"
+        ],
+        [
+          "USACO: Gold",
+          "https://usaco.guide/gold/"
+        ]
+      ],
+      "questoes": [
+        [
+          "Range Updates and Sums · CSES 1735",
+          "https://cses.fi/problemset/task/1735/"
+        ],
+        [
+          "Prefix Sum Queries · CSES 2166",
+          "https://cses.fi/problemset/task/2166/"
+        ],
+        [
+          "Salary Queries · CSES 1144",
+          "https://cses.fi/problemset/task/1144/"
+        ],
+        [
+          "Road Construction (revisão) · CSES 1676",
+          "https://cses.fi/problemset/task/1676/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Grafos III: caminhos mínimos, DAG e CFC",
+      "periodo": "01–21 abr 2027",
+      "horas": 30,
+      "meta": "Identificar algoritmo adequado aos pesos e reconhecer componentes fortemente conexas.",
+      "conteudos": [
+        "Dijkstra",
+        "Bellman-Ford",
+        "Floyd-Warshall",
+        "Ordenação topológica e DAG",
+        "Kosaraju ou Tarjan (SCC/CFC)"
+      ],
+      "materiais": [
+        [
+          "CP-Algorithms: Dijkstra",
+          "https://cp-algorithms.com/graph/dijkstra.html"
+        ],
+        [
+          "CP-Algorithms: Bellman-Ford",
+          "https://cp-algorithms.com/graph/bellman_ford.html"
+        ],
+        [
+          "CP-Algorithms: Floyd-Warshall",
+          "https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html"
+        ],
+        [
+          "CP-Algorithms: Topological Sort",
+          "https://cp-algorithms.com/graph/topological-sort.html"
+        ],
+        [
+          "CP-Algorithms: SCC",
+          "https://cp-algorithms.com/graph/strongly-connected-components.html"
+        ]
+      ],
+      "questoes": [
+        [
+          "Shortest Routes II · CSES 1672",
+          "https://cses.fi/problemset/task/1672/"
+        ],
+        [
+          "Flight Discount · CSES 1195",
+          "https://cses.fi/problemset/task/1195/"
+        ],
+        [
+          "Cycle Finding · CSES 1197",
+          "https://cses.fi/problemset/task/1197/"
+        ],
+        [
+          "Course Schedule · CSES 1679",
+          "https://cses.fi/problemset/task/1679/"
+        ],
+        [
+          "Game Routes · CSES 1681",
+          "https://cses.fi/problemset/task/1681/"
+        ],
+        [
+          "Planets and Kingdoms · CSES 1683",
+          "https://cses.fi/problemset/task/1683/"
+        ],
+        [
+          "Coin Collector · CSES 1686",
+          "https://cses.fi/problemset/task/1686/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Grafos IV: árvores geradoras",
+      "periodo": "22–30 abr 2027",
+      "horas": 12,
+      "meta": "Explicar por que a seleção de arestas preserva uma solução ótima.",
+      "conteudos": [
+        "Árvore geradora mínima (MST)",
+        "Algoritmo de Prim",
+        "Algoritmo de Kruskal",
+        "DSU aplicado a MST"
+      ],
+      "materiais": [
+        [
+          "CP-Algorithms: Kruskal + DSU",
+          "https://cp-algorithms.com/graph/mst_kruskal_with_dsu.html"
+        ],
+        [
+          "CP-Algorithms: Prim",
+          "https://cp-algorithms.com/graph/mst_prim.html"
+        ],
+        [
+          "Handbook: cap. 15",
+          "https://cses.fi/book/book.pdf"
+        ]
+      ],
+      "questoes": [
+        [
+          "Road Reparation · CSES 1675",
+          "https://cses.fi/problemset/task/1675/"
+        ],
+        [
+          "Road Construction (revisão) · CSES 1676",
+          "https://cses.fi/problemset/task/1676/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Paradigmas de programação",
+      "periodo": "01–14 mai 2027",
+      "horas": 20,
+      "meta": "Comparar paradigmas e reconhecer estados, decomposição e transições.",
+      "conteudos": [
+        "Divide and Conquer",
+        "Greedy avançado",
+        "DP intermediária",
+        "Bitmask DP",
+        "Meet in the Middle"
+      ],
+      "materiais": [
+        [
+          "Handbook: caps. 5, 6 e 7",
+          "https://cses.fi/book/book.pdf"
+        ],
+        [
+          "USACO: Gold: DP",
+          "https://usaco.guide/gold/"
+        ],
+        [
+          "CP-Algorithms: DP",
+          "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+        ]
+      ],
+      "questoes": [
+        [
+          "Elevator Rides · CSES 1653",
+          "https://cses.fi/problemset/task/1653/"
+        ],
+        [
+          "Meet in the Middle · CSES 1628",
+          "https://cses.fi/problemset/task/1628/"
+        ],
+        [
+          "Removal Game · CSES 1097",
+          "https://cses.fi/problemset/task/1097/"
+        ],
+        [
+          "Projects · CSES 1140",
+          "https://cses.fi/problemset/task/1140/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Strings e algoritmos de busca",
+      "periodo": "15–31 mai 2027",
+      "horas": 24,
+      "meta": "Implementar KMP e comparar busca de padrões com suffix array; formular DP de strings.",
+      "conteudos": [
+        "Edit Distance",
+        "Longest Common Subsequence (LCS)",
+        "KMP",
+        "Z-Function",
+        "Suffix Array e busca binária"
+      ],
+      "materiais": [
+        [
+          "CP-Algorithms: Prefix Function / KMP",
+          "https://cp-algorithms.com/string/prefix-function.html"
+        ],
+        [
+          "CP-Algorithms: Suffix Array",
+          "https://cp-algorithms.com/string/suffix-array.html"
+        ],
+        [
+          "CP-Algorithms: Z-Function",
+          "https://cp-algorithms.com/string/z-function.html"
+        ],
+        [
+          "Handbook: caps. 7 e 26",
+          "https://cses.fi/book/book.pdf"
+        ]
+      ],
+      "questoes": [
+        [
+          "Edit Distance · CSES 1639",
+          "https://cses.fi/problemset/task/1639/"
+        ],
+        [
+          "Longest Common Subsequence · CSES 3403",
+          "https://cses.fi/problemset/task/3403/"
+        ],
+        [
+          "String Matching · CSES 1753",
+          "https://cses.fi/problemset/task/1753/"
+        ],
+        [
+          "Finding Borders · CSES 1732",
+          "https://cses.fi/problemset/task/1732/"
+        ],
+        [
+          "Finding Periods · CSES 1733",
+          "https://cses.fi/problemset/task/1733/"
+        ],
+        [
+          "Finding Patterns · CSES 2102",
+          "https://cses.fi/problemset/task/2102/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Grafos IV: fluxo e matching",
+      "periodo": "01–07 jun 2027",
+      "horas": 10,
+      "meta": "Modelar fluxo e matching; compreender capacidade residual e corte mínimo.",
+      "conteudos": [
+        "Rede residual",
+        "Ford-Fulkerson / Edmonds-Karp",
+        "Dinic",
+        "Max Flow–Min Cut",
+        "Matching bipartido"
+      ],
+      "materiais": [
+        [
+          "CP-Algorithms: Edmonds-Karp",
+          "https://cp-algorithms.com/graph/edmonds_karp.html"
+        ],
+        [
+          "CP-Algorithms: Dinic",
+          "https://cp-algorithms.com/graph/dinic.html"
+        ],
+        [
+          "CP-Algorithms: Matching bipartido",
+          "https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html"
+        ]
+      ],
+      "questoes": [
+        [
+          "Download Speed · CSES 1694",
+          "https://cses.fi/problemset/task/1694/"
+        ],
+        [
+          "Police Chase · CSES 1695",
+          "https://cses.fi/problemset/task/1695/"
+        ],
+        [
+          "School Dance · CSES 1696",
+          "https://cses.fi/problemset/task/1696/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Matemática II e Geometria I",
+      "periodo": "08–21 jun 2027",
+      "horas": 20,
+      "meta": "Implementar operações com vetores, orientação e testes de interseção.",
+      "conteudos": [
+        "Trigonometria e geometria analítica",
+        "Produto escalar e vetorial",
+        "Distância entre pontos",
+        "Distância ponto-reta",
+        "Projeções",
+        "Interseção de segmentos"
+      ],
+      "materiais": [
+        [
+          "CP-Algorithms: Basic Geometry",
+          "https://cp-algorithms.com/geometry/basic-geometry.html"
+        ],
+        [
+          "CP-Algorithms: Interseção de segmentos",
+          "https://cp-algorithms.com/geometry/check-segments-intersection.html"
+        ],
+        [
+          "Handbook: caps. 29 e 30",
+          "https://cses.fi/book/book.pdf"
+        ]
+      ],
+      "questoes": [
+        [
+          "Point Location Test · CSES 2189",
+          "https://cses.fi/problemset/task/2189/"
+        ],
+        [
+          "Line Segment Intersection · CSES 2190",
+          "https://cses.fi/problemset/task/2190/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Geometria II e III",
+      "periodo": "22–30 jun 2027",
+      "horas": 12,
+      "meta": "Priorizar casco convexo e polígonos; radial sweep como desafio, não bloqueio.",
+      "conteudos": [
+        "Line Sweep",
+        "Radial Sweep e ordenação angular",
+        "Convex Hull",
+        "Área de polígonos",
+        "Teste de ponto dentro de polígono"
+      ],
+      "materiais": [
+        [
+          "CP-Algorithms: Sweep Line",
+          "https://cp-algorithms.com/geometry/intersecting_segments.html"
+        ],
+        [
+          "CP-Algorithms: Convex Hull",
+          "https://cp-algorithms.com/geometry/convex-hull.html"
+        ],
+        [
+          "CP-Algorithms: Basic Geometry",
+          "https://cp-algorithms.com/geometry/basic-geometry.html"
+        ],
+        [
+          "CP-Algorithms: Área de polígono",
+          "https://cp-algorithms.com/geometry/area-of-simple-polygon.html"
+        ]
+      ],
+      "questoes": [
+        [
+          "Intersection Points · CSES 1740",
+          "https://cses.fi/problemset/task/1740/"
+        ],
+        [
+          "Nearest Vectors (desafio) · CF 598C",
+          "https://codeforces.com/problemset/problem/598/C"
+        ],
+        [
+          "Convex Hull · CSES 2195",
+          "https://cses.fi/problemset/task/2195/"
+        ],
+        [
+          "Polygon Area · CSES 2191",
+          "https://cses.fi/problemset/task/2191/"
+        ],
+        [
+          "Point in Polygon · CSES 2192",
+          "https://cses.fi/problemset/task/2192/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Complementos para a ICPC",
+      "periodo": "01–15 jul 2027",
+      "horas": 20,
+      "meta": "Resolver consultas em árvores e reconhecer estados de DP em subárvores.",
+      "conteudos": [
+        "Binary Lifting",
+        "Lowest Common Ancestor (LCA)",
+        "DP em árvores",
+        "Euler Tour",
+        "Algoritmos adicionais conforme dificuldades"
+      ],
+      "materiais": [
+        [
+          "CP-Algorithms: LCA / Binary Lifting",
+          "https://cp-algorithms.com/graph/lca_binary_lifting.html"
+        ],
+        [
+          "USACO: Gold: árvores",
+          "https://usaco.guide/gold/"
+        ],
+        [
+          "Handbook: cap. 18",
+          "https://cses.fi/book/book.pdf"
+        ]
+      ],
+      "questoes": [
+        [
+          "Company Queries I · CSES 1687",
+          "https://cses.fi/problemset/task/1687/"
+        ],
+        [
+          "Company Queries II · CSES 1688",
+          "https://cses.fi/problemset/task/1688/"
+        ],
+        [
+          "Tree Matching · CSES 1130",
+          "https://cses.fi/problemset/task/1130/"
+        ],
+        [
+          "Tree Diameter · CSES 1131",
+          "https://cses.fi/problemset/task/1131/"
+        ],
+        [
+          "Subtree Queries · CSES 1137",
+          "https://cses.fi/problemset/task/1137/"
+        ]
+      ]
+    },
+    {
+      "titulo": "Simulados e preparação em equipe",
+      "periodo": "16 jul–31 ago 2027",
+      "horas": 60,
+      "meta": "Escolher provas inéditas e priorizar questões que a equipe consegue resolver com consistência.",
+      "conteudos": [
+        "Provas antigas da Maratona / ICPC",
+        "Simulados de 5 horas, com um computador",
+        "Upsolving e registro de erros",
+        "Revisão dos algoritmos com menor domínio",
+        "Notebook de algoritmos e estratégia de equipe"
+      ],
+      "materiais": [
+        [
+          "Codeforces Gym",
+          "https://codeforces.com/gyms"
+        ],
+        [
+          "ICPC University: currículo",
+          "https://u.icpc.global/curriculum/"
+        ],
+        [
+          "Maratona SBC",
+          "https://maratona.sbc.org.br/"
+        ],
+        [
+          "KACTL: notebook",
+          "https://github.com/kth-competitive-programming/kactl"
+        ]
+      ],
+      "questoes": [
+        [
+          "Prova escolhida e registrada",
+          ""
+        ],
+        [
+          "Simulado realizado",
+          ""
+        ],
+        [
+          "Upsolving concluído",
+          ""
+        ]
+      ]
+    }
+  ],
+  "referencias": [
+    [
+      "Site do Projeto Posniak: projetoposniak.com",
+      "https://projetoposniak.com/"
+    ],
+    [
+      "Competitive Programmer’s Handbook (PDF)",
+      "https://cses.fi/book/book.pdf"
+    ],
+    [
+      "CP-Algorithms (enciclopédia)",
+      "https://cp-algorithms.com/"
+    ],
+    [
+      "USACO Guide (trilha por nível)",
+      "https://usaco.guide/"
+    ],
+    [
+      "ICPC University (currículo)",
+      "https://u.icpc.global/curriculum/"
+    ],
+    [
+      "CSES (catálogo de questões)",
+      "https://cses.fi/problemset/"
+    ],
+    [
+      "Codeforces (catálogo e competições)",
+      "https://codeforces.com/problemset"
+    ],
+    [
+      "Maratona SBC (calendário e informações)",
+      "https://maratona.sbc.org.br/"
+    ],
+    [
+      "Projeto Posniak (cronograma)",
+      "https://projetoposniak.com/"
+    ]
+  ]
+}

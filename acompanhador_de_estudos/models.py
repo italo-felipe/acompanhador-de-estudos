@@ -1,13 +1,23 @@
 from django.db import models
+from django.urls import reverse
+
 
 class Assuntos(models.Model):
     titulo = models.CharField(max_length=100)
 
+    ordem_plano = models.PositiveSmallIntegerField(null=True, blank=True, unique=True)
+    periodo = models.CharField(max_length=50, blank=True)
+    horas = models.PositiveSmallIntegerField(null=True, blank=True)
+    meta = models.TextField(blank=True)
+
+    def get_absolute_url(self):
+        return f"{reverse('index')}#assunto-{self.pk}"
+
     @property
     def finalizado(self):
-        materiais = self.materiais_set.values_list("concluido", flat=True)
-        questoes = self.questoes_set.values_list("concluido", flat=True)
-        estados = materiais.union(questoes)
+        estados = [item.concluido for item in self.conteudos.all()]
+        estados.extend(item.concluido for item in self.materiais_set.all())
+        estados.extend(item.concluido for item in self.questoes_set.all() if not item.opcional)
         return bool(estados) and all(estados)
 
     def __str__(self):
@@ -26,6 +36,7 @@ class Materiais(models.Model):
     
 
 class Questoes(models.Model):
+    opcional = models.BooleanField(default=False)
     titulo = models.CharField(max_length=100)
     link = models.CharField(max_length=100)
 
@@ -35,6 +46,24 @@ class Questoes(models.Model):
     def __str__(self):
         return self.titulo
     
+
+class Conteudo(models.Model):
+    assunto = models.ForeignKey(Assuntos, on_delete=models.CASCADE, related_name="conteudos")
+    titulo = models.CharField(max_length=150)
+    pratica = models.BooleanField(default=False)
+    concluido = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.titulo
+
+
+class Referencia(models.Model):
+    titulo = models.CharField(max_length=150)
+    link = models.URLField()
+
+    def __str__(self):
+        return self.titulo
+
 
 class Tempo(models.Model):
 

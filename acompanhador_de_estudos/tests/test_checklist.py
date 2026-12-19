@@ -1,7 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Assuntos, Materiais, Questoes
+from ..models import Assuntos, Materiais, Questoes
 
 
 class ChecklistTests(TestCase):
